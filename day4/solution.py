@@ -1,14 +1,9 @@
-# red (r), orange (o), yellow (y), green (g), blue (b), and violet (v).
-barcodes = []
-
 with open("input.txt", "r") as f:
     # Part 1
     barcodes = [barcode.strip() for barcode in f]
     # Part 2
     barcodes2 = "".join(barcodes)
-    
-    
-colors = ["r", "o", "y", "g", "b", "v"]
+
 num_instructions = 0
 
     
@@ -17,8 +12,7 @@ def chunks_are_equal(chunks):
          for chunk2 in chunks:
             for i in range(min(len(chunk), len(chunk2))):
                 if chunk2[i] != chunk[i] and chunk2[i] != "?" and chunk[i] != "?":
-                    return False
-                
+                    return False 
     return True
     
 def find_lowest_number_of_instructions(barcode):
